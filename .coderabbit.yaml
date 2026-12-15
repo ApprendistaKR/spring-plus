@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+language: "ko-KR" # 리뷰 언어를 한국어로 설정
+
+reviews:
+  profile: "chill" # 리뷰 스타일: "chill"(핵심 위주, 가벼움) 또는 "assertive"(매우 꼼꼼하고 엄격함)
+  request_changes_workflow: false # true로 설정 시 치명적 이슈 발견 시 PR 승인을 차단(Request Changes)
+  high_level_summary: true # PR 전체 변경 사항 요약 생성
+  poem: false # PR 요약 하단에 AI가 짓는 짧은 시 출력 여부 (불필요하면 false)
+  review_status: true # 리뷰 진행 상태 표시
+  collapse_walkthrough: false # 파일별 변경 요약 접기 여부
+
+  # 리뷰에서 제외할 파일이나 경로 지정 (빌드 결과물, 설정 파일 등)
+  path_filters:
+    - "!build/**"
+    - "!dist/**"
+    - "!gradle/**"
+    - "!**/*.lock"
+
+  # 브랜치별 자동 리뷰 설정
+  auto_review:
+    enabled: true
+    drafts: false # Draft(초안) 상태의 PR은 리뷰하지 않음
+    base_branches:
+      - "main"
+      - "develop"
+
+chat:
+  auto_reply: true # 리뷰 댓글에 멘션(@coderabbitai)으로 질문하면 자동 답변
